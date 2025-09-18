@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>sakil blogs </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #008080, #8e44ad);
+      color: white;
+      text-align: center;
+    }
+
+    .hidden { display: none; }
+
+    .date-text {
+      font-size: 20px;
+      color: #fff;
+      margin-top: 5px;
+    }
+
+    h2 {
+      color: #f7d900;
+      font-size: 28px;
+      margin: 20px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px; /* 🔥 button এর মাঝে space বাড়ানো হয়েছে */
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 10px;
+    }
+
+    .button {
+      background-color: #004d4d;
+      padding: 10px 5px;
+      border-radius: 10px;
+      box-shadow: 1px 2px 4px rgba(0,0,0,0.4);
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: capitalize;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .button:hover { background-color: #006666; }
+
+    .button img {
+      display: block;
+      width: 40px;
+      margin-bottom: 5px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .button a {
+      color: white;
+      text-decoration: none;
+      display: block;
+    }
+
+    iframe {
+      border: none;
+      width: 100%;
+      height: 350px;
+      border-radius: 20px;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #ccc;
+    }
+
+    marquee {
+      color: #00ff00;
+      font-size: 18px;
+      font-family: 'Courier New', monospace;
+      background-color: black;
+      padding: 8px 0;
+      border-top: 2px solid #00ff00;
+      border-bottom: 2px solid #00ff00;
+    }
+
+    .back-button {
+      margin: 20px auto;
+      display: inline-block;
+      padding: 8px 18px;
+      background-color: #333;
+      color: white;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .back-button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <marquee behavior="scroll" direction="left">
+    Sakil Blog Channel হলো জ্ঞান, তথ্য ও বিনোদনের একটি সহজ-সরল প্ল্যাটফর্ম। এখানে আপনি পাবেন—
+
+নতুন নতুন আইডিয়া 💡
+
+শিক্ষামূলক কনটেন্ট 📚
+
+প্রযুক্তি ও সাইবার জগতের খবর 🌐
+
+অনুপ্রেরণামূলক লেখা ও টিপস 🌟
+...
+  </marquee>
+
+  <div class="time-date-frame" id="clock-section">
+    <div id="clock" class="clock-text" style="font-size: 30px;"></div>
+    <div id="date" class="date-text"></div>
+  </div>
+
+  <!-- Main Section -->
+  <div id="main-section">
+    <h2>This is Sakil blog</h2>
+    <div class="grid">
+      <div class="button"><a href="https://ashrafulislam839272.github.io/pic/"><img src="https://cdn-icons-png.flaticon.com/512/2496/2496276.png">all Photo</a></div>
+      <div class="button"><a href="https://ashrafulislam839272.github.io/veadio/"><img src="https://cdn-icons-png.flaticon.com/512/14987/14987508.png">all videos</a></div>
+      <div class="button"><a href="https://ashrafulislam83.github.io/socail-id/"><img src="https://cdn-icons-png.flaticon.com/512/11856/11856863.png">Socail id</a></div>
+      <div class="button"><a href="https://ashrafulislam83.github.io/support-sakil/"><img src="https://cdn-icons-png.flaticon.com/512/4961/4961759.png">Support</a></div>
+      <div class="button"><a href="https://ashrafulislam83.github.io/about-us/"><img src="https://cdn-icons-png.flaticon.com/512/9195/9195785.png">About us</a></div>
+    </div>
+
+    <h2>socail id</h2>
+    <iframe src="https://ashrafulislam83.github.io/socail-id/" allowfullscreen></iframe>
+  </div>
+
+  <!-- Social ID Section -->
+  <div id="social-id-section" class="hidden">
+    <h2>Add Social Link</h2>
+    <div style="max-width: 400px; margin: auto; text-align: left;">
+      <input type="text" id="socialLinkInput" placeholder="Enter your social link..." style="width: 100%; padding: 10px; font-size: 16px; border-radius: 8px; border: none; margin-bottom: 10px;">
+      <button onclick="addSocialLink()" style="padding: 10px 20px; background-color: #3498db; color: white; border: none; border-radius: 8px; font-size: 16px;">Add Link</button>
+      <div id="linkList" style="margin-top: 20px;"></div>
+    </div>
+    <button class="back-button" onclick="goBack()">← Back to Main</button>
+  </div>
+
+  <!-- Apps Section -->
+  <div id="apps-section" class="hidden" style="background: linear-gradient(to right, #6a11cb, #2575fc); padding: 30px; border-radius: 20px; margin: 30px auto; max-width: 900px; color: white;">
+    <h2 style="font-size: 30px; margin-bottom: 20px; color: #ffe600;">অ্যাপস পরিচিতি (Apps Introduced)</h2>
+    <p style="font-size: 18px; margin-bottom: 25px;">আমাদের প্রয়োজনীয় সকল অ্যাপ এর লিংক নিচে যুক্ত করুন:</p>
+
+    <div id="appsLinkList" style="text-align: left; padding: 10px;">
+      <a href="#" style="color: #fff; display: block; margin: 5px 0;">🔗 Example App 1</a>
+      <a href="#" style="color: #fff; display: block; margin: 5px 0;">🔗 Example App 2</a>
+    </div>
+
+    <button class="back-button" onclick="goBack()">← Back to Main</button>
+  </div>
+
+  <footer>© 2025™ আশরাফুল ইসলাম অপূর্ব | All Rights Reserved.</footer>
+
+  <script>
+    function updateTime() {
+      const now = new Date();
+      const time = now.toLocaleTimeString('en-GB', { hour12: false });
+      const date = now.toLocaleDateString('en-GB', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      document.getElementById('clock').textContent = time;
+      document.getElementById('date').textContent = date;
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    function showSocialId() {
+      document.getElementById('main-section').classList.add('hidden');
+      document.getElementById('clock-section').classList.add('hidden');
+      document.getElementById('apps-section').classList.add('hidden');
+      document.getElementById('social-id-section').classList.remove('hidden');
+    }
+
+    function showAppsSection() {
+      document.getElementById('main-section').classList.add('hidden');
+      document.getElementById('clock-section').classList.add('hidden');
+      document.getElementById('social-id-section').classList.add('hidden');
+      document.getElementById('apps-section').classList.remove('hidden');
+    }
+
+    function goBack() {
+      document.getElementById('main-section').classList.remove('hidden');
+      document.getElementById('clock-section').classList.remove('hidden');
+      document.getElementById('social-id-section').classList.add('hidden');
+      document.getElementById('apps-section').classList.add('hidden');
+    }
+
+    function addSocialLink() {
+      const linkInput = document.getElementById("socialLinkInput");
+      const linkList = document.getElementById("linkList");
+      const link = linkInput.value.trim();
+
+      if (link !== "") {
+        const newLink = document.createElement("a");
+        newLink.href = link;
+        newLink.textContent = link;
+        newLink.target = "_blank";
+        newLink.style.display = "block";
+        newLink.style.color = "#00ffcc";
+        newLink.style.marginTop = "8px";
+        newLink.style.textDecoration = "underline";
+
+        linkList.appendChild(newLink);
+        linkInput.value = "";
+      }
+    }
+  </script>
+</body>
+</html>
